@@ -1,3 +1,31 @@
+# Quest fork supplement
+
+This repository is Naccal/Aurora-Viewer, an experimental standalone Quest 3
+port. Read [QUEST.md](QUEST.md), [QUEST_DEVELOPMENT.md](QUEST_DEVELOPMENT.md)
+and [QUEST_UPSTREAM.md](QUEST_UPSTREAM.md) before changing Quest code.
+
+For work on this fork, the following project-specific rules adapt the upstream
+workflow below:
+
+- Keep `main` as an upstream mirror. Base feature branches/worktrees on
+  `quest` and target their pull requests at `quest`, not upstream `main`.
+- Every new or changed module, function, type, shader, script and configuration
+  needs the documentation specified in QUEST_DEVELOPMENT.md in the same PR.
+  Documentation is a required part of review.
+- Track Quest architecture and tasks in QUEST.md and the Quest guides.
+  Aurora's ARCHITECTURE.md and TASKS.md describe upstream work.
+- Use this fork's PRs and release channels. Do not claim upstream assignments,
+  change upstream project boards or publish official Aurora releases.
+- Distinguish plans, compilation, automated checks, device tests and human
+  live-grid validation. Never imply that an untested APK or feature works.
+- Preserve licence and attribution notices and meet the branding policy before
+  distributing a modified product.
+
+The upstream guidance below continues to apply where consistent with these
+fork requirements and the human's instructions.
+
+---
+
 # AGENTS.md — rules for AI agents
 
 This file is for the AI agents (Claude Code, Codex, etc.) working on Aurora
