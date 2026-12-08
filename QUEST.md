@@ -4,7 +4,7 @@ This public fork explores running Aurora Viewer's Second Life client directly
 on a Meta Quest 3. Development and builds use Linux; the headset target is
 Android ARM64, packaged as an APK.
 
-**Status: documentation and repository foundation only.** No Android entry
+**Status: source audit and host-side audit tools implemented.** No Android entry
 point, Quest renderer, controller integration, APK or updater has been
 implemented or validated by this fork. The desktop code below is inherited
 from Aurora; its presence is not evidence of standalone Quest compatibility.
@@ -13,6 +13,8 @@ from Aurora; its presence is not evidence of standalone Quest compatibility.
 
 - [Development and documentation requirements](QUEST_DEVELOPMENT.md)
 - [Upstream integration and application updates](QUEST_UPSTREAM.md)
+- [Dependency audit and GPU collection tools](quest/README.md)
+- [Android source audit findings](quest/DEPENDENCY_AUDIT.md)
 - [Aurora architecture](ARCHITECTURE.md)
 - [Aurora desktop VR implementation and limitations](docs/VR.md)
 - [Copyright and attribution notices](NOTICE.md)
@@ -41,7 +43,7 @@ the headset, rather than a desktop Linux executable.
 
 | Layer | Intended responsibility | Current status |
 |---|---|---|
-| Aurora shared logic | Reuse networking, assets, world state and suitable renderer components | Desktop source inherited; Android compatibility unaudited |
+| Aurora shared logic | Reuse networking, assets, world state and suitable renderer components | Initial source audit recorded; Android compilation unverified |
 | Android platform adapter | Activity startup, lifecycle, storage, permissions and native library integration | Planned |
 | Quest OpenXR integration | Android loader setup, stereo images, head tracking and controller actions | Planned; existing desktop OpenXR code is a reference |
 | Quest interface and graphics adaptations | Readable panels, text entry, interaction and measured GPU/memory budgets | Planned |
@@ -96,8 +98,9 @@ task history. Status words mean: **planned**, **in progress**, **blocked**,
 | Task | State | Result or next action |
 |---|---|---|
 | Foundation documents | Verified | Public fork and branch setup inspected; documentation reviewed and relative paths checked; no runtime code changed |
-| Android dependency audit | Planned | List exact dependencies, targets, blockers and replacement options |
-| Quest capability probe | Planned | Record capabilities on a physical Quest 3 |
+| Android dependency source audit | Verified | 18 manifests, 255 declarations, 804 lock entries and 19 component groups reviewed; no Android compilation claimed |
+| Host audit tooling | Verified | Python tests cover inventory, policy drift, GPU decision rules and collector failures; see quest/DEPENDENCY_AUDIT.md |
+| Physical Quest capability audit | Implemented but unverified | Read-only ADB collector ready; actual Quest report and app-side wgpu/OpenXR tests remain pending |
 | Android/OpenXR prototype | Planned | Implement after the audit and establish a reproducible Linux build |
 | Automated upstream integration | Planned | Design recorded in QUEST_UPSTREAM.md; no workflow exists yet |
 

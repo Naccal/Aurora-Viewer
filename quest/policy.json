@@ -1,0 +1,351 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "692458bb6cae35ac872dfe681af9d77802f6aa71",
+  "fork_baseline": "224dd3ad89dd31713abb3e89b5c74bebe4a897fd",
+  "wgpu_commit": "508b1796093e69670c4262d0fc8754064e905946",
+  "gpu_scope": "necessary Vulkan preconditions only; not a complete wgpu capability mapping",
+  "gpu_sources": [
+    "crates/aurora-render/src/main_thread.rs#open_device",
+    "crates/aurora-render/src/xr_device.rs#Graphics::new",
+    "https://github.com/Aurora-Viewer/wgpu/blob/508b1796093e69670c4262d0fc8754064e905946/wgpu-hal/src/vulkan/adapter.rs"
+  ],
+  "gpu_rules": [
+    {
+      "id": "vulkan-1.3",
+      "path": "properties.apiVersion",
+      "kind": "api_version",
+      "required": true,
+      "meaning": "Current Aurora XR bootstrap requests Vulkan 1.3.",
+      "minimum": 4206592
+    },
+    {
+      "id": "indirect-first-instance",
+      "path": "features.drawIndirectFirstInstance",
+      "kind": "bool",
+      "required": true,
+      "meaning": "Aurora requires INDIRECT_FIRST_INSTANCE."
+    },
+    {
+      "id": "sampled-image-dynamic-indexing",
+      "path": "features.shaderSampledImageArrayDynamicIndexing",
+      "kind": "bool",
+      "required": true,
+      "meaning": "The pinned wgpu backend enables this core feature for TEXTURE_BINDING_ARRAY."
+    },
+    {
+      "id": "shaderSampledImageArrayNonUniformIndexing",
+      "path": "core12.features.shaderSampledImageArrayNonUniformIndexing",
+      "kind": "bool",
+      "required": true,
+      "meaning": "Necessary member of the descriptor-indexing feature group exposed by the pinned wgpu backend."
+    },
+    {
+      "id": "descriptorBindingSampledImageUpdateAfterBind",
+      "path": "core12.features.descriptorBindingSampledImageUpdateAfterBind",
+      "kind": "bool",
+      "required": true,
+      "meaning": "Necessary member of the descriptor-indexing feature group exposed by the pinned wgpu backend."
+    },
+    {
+      "id": "shaderStorageImageArrayNonUniformIndexing",
+      "path": "core12.features.shaderStorageImageArrayNonUniformIndexing",
+      "kind": "bool",
+      "required": true,
+      "meaning": "Necessary member of the descriptor-indexing feature group exposed by the pinned wgpu backend."
+    },
+    {
+      "id": "descriptorBindingStorageImageUpdateAfterBind",
+      "path": "core12.features.descriptorBindingStorageImageUpdateAfterBind",
+      "kind": "bool",
+      "required": true,
+      "meaning": "Necessary member of the descriptor-indexing feature group exposed by the pinned wgpu backend."
+    },
+    {
+      "id": "shaderStorageBufferArrayNonUniformIndexing",
+      "path": "core12.features.shaderStorageBufferArrayNonUniformIndexing",
+      "kind": "bool",
+      "required": true,
+      "meaning": "Necessary member of the descriptor-indexing feature group exposed by the pinned wgpu backend."
+    },
+    {
+      "id": "descriptorBindingStorageBufferUpdateAfterBind",
+      "path": "core12.features.descriptorBindingStorageBufferUpdateAfterBind",
+      "kind": "bool",
+      "required": true,
+      "meaning": "Necessary member of the descriptor-indexing feature group exposed by the pinned wgpu backend."
+    },
+    {
+      "id": "maxDescriptorSetUpdateAfterBindSampledImages",
+      "path": "core12.properties.maxDescriptorSetUpdateAfterBindSampledImages",
+      "kind": "minimum",
+      "required": true,
+      "meaning": "Pinned wgpu takes the minimum of six limits; Aurora requires the resulting binding array limit to be at least 64.",
+      "minimum": 64
+    },
+    {
+      "id": "maxDescriptorSetUpdateAfterBindStorageImages",
+      "path": "core12.properties.maxDescriptorSetUpdateAfterBindStorageImages",
+      "kind": "minimum",
+      "required": true,
+      "meaning": "Pinned wgpu takes the minimum of six limits; Aurora requires the resulting binding array limit to be at least 64.",
+      "minimum": 64
+    },
+    {
+      "id": "maxDescriptorSetUpdateAfterBindStorageBuffers",
+      "path": "core12.properties.maxDescriptorSetUpdateAfterBindStorageBuffers",
+      "kind": "minimum",
+      "required": true,
+      "meaning": "Pinned wgpu takes the minimum of six limits; Aurora requires the resulting binding array limit to be at least 64.",
+      "minimum": 64
+    },
+    {
+      "id": "maxPerStageDescriptorUpdateAfterBindSampledImages",
+      "path": "core12.properties.maxPerStageDescriptorUpdateAfterBindSampledImages",
+      "kind": "minimum",
+      "required": true,
+      "meaning": "Pinned wgpu takes the minimum of six limits; Aurora requires the resulting binding array limit to be at least 64.",
+      "minimum": 64
+    },
+    {
+      "id": "maxPerStageDescriptorUpdateAfterBindStorageImages",
+      "path": "core12.properties.maxPerStageDescriptorUpdateAfterBindStorageImages",
+      "kind": "minimum",
+      "required": true,
+      "meaning": "Pinned wgpu takes the minimum of six limits; Aurora requires the resulting binding array limit to be at least 64.",
+      "minimum": 64
+    },
+    {
+      "id": "maxPerStageDescriptorUpdateAfterBindStorageBuffers",
+      "path": "core12.properties.maxPerStageDescriptorUpdateAfterBindStorageBuffers",
+      "kind": "minimum",
+      "required": true,
+      "meaning": "Pinned wgpu takes the minimum of six limits; Aurora requires the resulting binding array limit to be at least 64.",
+      "minimum": 64
+    },
+    {
+      "id": "fragment-storage-stage",
+      "path": "properties.limits.maxPerStageDescriptorStorageBuffers",
+      "kind": "minimum",
+      "required": true,
+      "meaning": "Necessary raw bound for Aurora\u2019s six fragment-stage storage buffers; wgpu can further reduce this.",
+      "minimum": 6
+    },
+    {
+      "id": "fragment-storage-set",
+      "path": "properties.limits.maxDescriptorSetStorageBuffers",
+      "kind": "minimum",
+      "required": true,
+      "meaning": "Pinned wgpu first divides this descriptor-set bound between two shader stages; further combined-resource adjustments still require an app-side query.",
+      "minimum": 12
+    },
+    {
+      "id": "textureCompressionBC",
+      "path": "features.textureCompressionBC",
+      "kind": "bool",
+      "required": false,
+      "meaning": "Optional BC texture feature: Aurora already has an RGBA8 GPU fallback, but still compiles its native BC encoder."
+    },
+    {
+      "id": "textureCompressionASTC_LDR",
+      "path": "features.textureCompressionASTC_LDR",
+      "kind": "bool",
+      "required": false,
+      "meaning": "Potential mobile compression option; not an implemented Aurora ASTC path."
+    },
+    {
+      "id": "textureCompressionETC2",
+      "path": "features.textureCompressionETC2",
+      "kind": "bool",
+      "required": false,
+      "meaning": "Potential mobile compression option; not an implemented Aurora ETC2 path."
+    }
+  ],
+  "manifest_paths": [
+    "Cargo.toml",
+    "crates/aurora-assets/Cargo.toml",
+    "crates/aurora-audio/Cargo.toml",
+    "crates/aurora-build-gate/Cargo.toml",
+    "crates/aurora-editor-sync/Cargo.toml",
+    "crates/aurora-i18n/Cargo.toml",
+    "crates/aurora-j2k/Cargo.toml",
+    "crates/aurora-llsd/Cargo.toml",
+    "crates/aurora-media/Cargo.toml",
+    "crates/aurora-msg/Cargo.toml",
+    "crates/aurora-net/Cargo.toml",
+    "crates/aurora-prim/Cargo.toml",
+    "crates/aurora-proxy/Cargo.toml",
+    "crates/aurora-render/Cargo.toml",
+    "crates/aurora-updater/Cargo.toml",
+    "crates/aurora-version/Cargo.toml",
+    "crates/aurora-viewer/Cargo.toml",
+    "crates/aurora-voice/Cargo.toml"
+  ],
+  "source_hashes": {
+    "Cargo.toml": "c354273eb9a03b9da3ff2d6695ed322c1a172ddfe236c16e26d04569c8d96dbd",
+    "crates/aurora-assets/Cargo.toml": "591876455bb10d115a475f13c0e39de8579f5b11e5f13adf66051266839f3e06",
+    "crates/aurora-audio/Cargo.toml": "9540d5ea8a8fc34ce1c19c609c75bff2e08df46da6b3b6f14fc527f001cb73f7",
+    "crates/aurora-build-gate/Cargo.toml": "dd90752798ba7d92e261d72669635f550be8bd42287e01c0eda7ffbeeadf4b42",
+    "crates/aurora-editor-sync/Cargo.toml": "2a2d4fb9dc20ac09b2e9687c3a6be089e2c4d98696c62a1e6ef0e3300f5fe342",
+    "crates/aurora-i18n/Cargo.toml": "65b10757b09f13f6af570c71fe9bb9ec69a6cbd5b4139f755e098fca49a5afe8",
+    "crates/aurora-j2k/Cargo.toml": "819301599678e3964db83bffc19e2d8a96cd0c878eab8e1d77eec6ff05cfbf4d",
+    "crates/aurora-llsd/Cargo.toml": "4f5654a6400c62cad06657f0a922031f4cce0e2589a7b63ff58f1aa7a5d5262f",
+    "crates/aurora-media/Cargo.toml": "8908e7abca64e374b7f836065037f542f41efddb779cea7483c26a53cb679290",
+    "crates/aurora-msg/Cargo.toml": "3896b9cf5980ab06b52d38500de3b2f0249954b4c9bdbdc1372f61b91ba4814d",
+    "crates/aurora-net/Cargo.toml": "f32aab361f8f355b52654ce3cac7a4750c5511bc3840f564d5dc9c5b335d3826",
+    "crates/aurora-prim/Cargo.toml": "6eadd32a136e4fc8b51a29aa9193e75431788586976a887a2714f9de1e8272f0",
+    "crates/aurora-proxy/Cargo.toml": "45a87fb01aa2c09603e6c20e00df5b3c665cb1227a2712898072f582430ac992",
+    "crates/aurora-render/Cargo.toml": "ab4b2feec732edea77a706d0d858f92a6bfafbec85c932ef2c52972828109c7b",
+    "crates/aurora-updater/Cargo.toml": "7b79da4d4dbe30e77e87aebac319da62a752156b95b6c1d5c221de382f5ba1af",
+    "crates/aurora-version/Cargo.toml": "6f586459b7ee7986a103e4657c8bfe27a076e148edb639f29d8f0dd8e2979822",
+    "crates/aurora-viewer/Cargo.toml": "2a817e439200fd28e405a5c722cabc85055c41f3d4167f24407d776f4f0aa5bd",
+    "crates/aurora-voice/Cargo.toml": "e9a09f917d81ec08e4b0eabc8284a120661d4431d31b12219b331a0e8d945d81",
+    "Cargo.lock": "53255d18ad81c9cd68e047d4f50782b36c10386352fbd9247c1d796f1aab7d64",
+    "rust-toolchain.toml": "c9e05a6c98c1dc5a5f58000f552ff20ab1324d97851265cb0d79985598c4dab9",
+    "crates/aurora-render/src/main_thread.rs": "f01b1f314af654291db7cdb47bade00db9ca4d21ee710985898d79c51f8a09fa",
+    "crates/aurora-render/src/xr_device.rs": "60baa95fa61b11c7955b278f86e2cd9c7f785117542d201fd614a58fc8b974c6",
+    "crates/aurora-render/src/lib.rs": "82e4b76d36ca1b8f9c60c8d4cda3e131a25f87bccc8f1bd43958e8ec93531f4a",
+    "crates/aurora-render/src/bc7.rs": "6b959f1b7a3a72f5d584763f2ee86a39a659960496e994645a0b3a8903dcff60",
+    "crates/aurora-viewer/src/main.rs": "320ed7a170df09ad91678e8e75bd85189b71b105f43f02976da510e4607263e4",
+    "crates/aurora-viewer/src/credentials.rs": "9d1731b1b8ab799eaf67a6aaaf930b3ed1817e5db14360f42a4987b7538dae1b",
+    "crates/aurora-viewer/src/joystick/backend.rs": "fb8bab9c762ed7bf9802b9b936d9823382ea2e643681f04791fa53d5868ed25d",
+    "crates/aurora-viewer/src/splash/window.rs": "6553f2b2e38fa60465c3381ddb81d28ca1329c16e9f43562a0257da90da72256",
+    "crates/aurora-media/src/shm.rs": "86af5f7421cfada287833f2d8020ad32e24dcd8aa06a2ffa782571848f624c35",
+    "crates/aurora-updater/src/feed.rs": "4e078957ae528280c50777e5126b7aeefad949d1dd12c104637b0d4e44329f58",
+    "crates/aurora-assets/build.rs": "6660d77927ef62b67714c6420f86fdfcb25be910ee1a839b98380f6df4596522"
+  },
+  "dependency_reviews": [
+    {
+      "component": "winit / egui-winit",
+      "state": "platform-adaptation",
+      "source": "crates/aurora-viewer/Cargo.toml",
+      "finding": "The viewer declares desktop-style winit with no Android activity feature and starts through fn main. Add one compatible Android activity entry point and lifecycle integration; do not merely add an APK manifest.",
+      "android_compile_verified": false
+    },
+    {
+      "component": "openxr",
+      "state": "platform-adaptation",
+      "source": "crates/aurora-render/Cargo.toml",
+      "finding": "The dependency and XR modules are selected for desktop OS targets, excluding Android. Add Android loader initialisation, instance extension data and lifecycle handling.",
+      "android_compile_verified": false
+    },
+    {
+      "component": "wgpu / ash / naga",
+      "state": "device-and-cross-build",
+      "source": "crates/aurora-render/src/main_thread.rs",
+      "finding": "Keep the workspace-pinned wgpu fork. Check the grouped bindless prerequisites, adjusted adapter limits, texture formats and actual device creation on Quest.",
+      "android_compile_verified": false
+    },
+    {
+      "component": "gilrs-core / hidapi",
+      "state": "platform-adaptation",
+      "source": "crates/aurora-viewer/src/joystick/backend.rs",
+      "finding": "Desktop joystick/HID objects and native event codes are used directly. Implement Quest Touch input through OpenXR and cfg-gate the desktop backend; generic gamepad handling is a separate feature.",
+      "android_compile_verified": false
+    },
+    {
+      "component": "rfd",
+      "state": "platform-adaptation",
+      "source": "crates/aurora-viewer/Cargo.toml",
+      "finding": "Native dialogs are an unconditional viewer dependency and also used by media. Add an Android file-selection abstraction or explicitly defer affected features; preserve desktop behaviour.",
+      "android_compile_verified": false
+    },
+    {
+      "component": "softbuffer",
+      "state": "platform-adaptation",
+      "source": "crates/aurora-viewer/src/splash/window.rs",
+      "finding": "Startup and crash windows assume desktop window/surface lifetimes. Adapt those flows to Android instead of assuming a new viewer window exists.",
+      "android_compile_verified": false
+    },
+    {
+      "component": "keyring",
+      "state": "platform-adaptation",
+      "source": "crates/aurora-viewer/src/credentials.rs",
+      "finding": "Credentials and the sealed cache key use keyring directly. Verify an Android credential backend or implement an Android Keystore boundary; do not substitute plaintext persistence.",
+      "android_compile_verified": false
+    },
+    {
+      "component": "intel_tex_2 / ispc_rt",
+      "state": "native-cross-build",
+      "source": "crates/aurora-render/src/bc7.rs",
+      "finding": "The ISPC BC7 encoder is an unconditional Rust/native dependency. GPU BC fallback does not remove this build dependency. Establish an Android ARM64 build or cfg-gate the encoder with a documented alternative.",
+      "android_compile_verified": false
+    },
+    {
+      "component": "openjpeg-sys / vorbis_rs / meshopt",
+      "state": "native-cross-build",
+      "source": "crates/aurora-assets/Cargo.toml",
+      "finding": "Asset processing includes native libraries. Prove NDK ARM64 compilation and asset interoperability for the exact locked versions.",
+      "android_compile_verified": false
+    },
+    {
+      "component": "VHACD C++ bridge / cc",
+      "state": "native-cross-build",
+      "source": "crates/aurora-assets/build.rs",
+      "finding": "The asset build script compiles a C++17 bridge unconditionally. It needs a correctly configured NDK C++ compiler and runtime linkage.",
+      "android_compile_verified": false
+    },
+    {
+      "component": "cpal / sonora",
+      "state": "platform-adaptation",
+      "source": "crates/aurora-audio/Cargo.toml",
+      "finding": "Audio enables realtime and pulseaudio features. Audit target-selected native backends, Android device lifecycle and microphone permissions; Linux PulseAudio configuration is not Quest evidence.",
+      "android_compile_verified": false
+    },
+    {
+      "component": "rustls-platform-verifier",
+      "state": "platform-adaptation",
+      "source": "crates/aurora-audio/Cargo.toml",
+      "finding": "Platform certificate verification can need Android/JVM initialisation. Preserve certificate verification and validate the backend before enabling audio streams.",
+      "android_compile_verified": false
+    },
+    {
+      "component": "webrtc / rtc / rusty-opus",
+      "state": "cross-build-and-runtime",
+      "source": "crates/aurora-voice/Cargo.toml",
+      "finding": "Voice uses a Rust WebRTC/Opus stack but still depends on audio, TLS, UDP and permissions. Prove target compilation and human-run voice sessions.",
+      "android_compile_verified": false
+    },
+    {
+      "component": "rustls / aws-lc-rs / ring",
+      "state": "native-cross-build",
+      "source": "crates/aurora-net/Cargo.toml",
+      "finding": "TLS and sealed caches select native cryptography. Audit exact feature spellings and locked versions, NDK assembly/build prerequisites and Android support; do not weaken TLS to get a build.",
+      "android_compile_verified": false
+    },
+    {
+      "component": "mimalloc / libmimalloc-sys",
+      "state": "native-cross-build",
+      "source": "crates/aurora-viewer/Cargo.toml",
+      "finding": "The allocator and native implementation are pinned. Establish target support and retain allocator ownership rules across native interfaces.",
+      "android_compile_verified": false
+    },
+    {
+      "component": "aurora-media / SLPlugin / CEF / GStreamer",
+      "state": "platform-adaptation",
+      "source": "crates/aurora-media/src/shm.rs",
+      "finding": "Desktop media starts external plugin processes and uses POSIX shared-memory calls under cfg(unix), which also matches Android. Port or gate the process, shared-memory and media pipeline together.",
+      "android_compile_verified": false
+    },
+    {
+      "component": "aurora-updater",
+      "state": "platform-adaptation",
+      "source": "crates/aurora-updater/src/feed.rs",
+      "finding": "The feed selects desktop archives and installation code replaces desktop executables. Quest requires compiled APK distribution with Android signing/version continuity.",
+      "android_compile_verified": false
+    },
+    {
+      "component": "trash / sysinfo / machine identity / notifications",
+      "state": "platform-adaptation",
+      "source": "crates/aurora-viewer/Cargo.toml",
+      "finding": "Desktop filesystem, system information and integration helpers need individual Android contracts or documented unavailable states.",
+      "android_compile_verified": false
+    },
+    {
+      "component": "aurora-net / aurora-msg / aurora-llsd / aurora-prim / aurora-j2k",
+      "state": "candidate-reuse",
+      "source": "crates/aurora-net/Cargo.toml",
+      "finding": "Protocol/data/geometry components are candidates for reuse. No Android Cargo feature resolution, compile or runtime result has been established by this source inspection.",
+      "android_compile_verified": false
+    }
+  ]
+}

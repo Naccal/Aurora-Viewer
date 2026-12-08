@@ -1,0 +1,3 @@
+# Python bytecode is generated while running the host audit and its tests.
+__pycache__/
+*.py[cod]
