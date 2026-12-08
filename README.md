@@ -1,3 +1,9 @@
+> **Standalone Quest 3 development fork**
+> This is Naccal's experimental fork of [Aurora Viewer](https://github.com/Aurora-Viewer/Aurora-Viewer).
+> Start with [QUEST.md](QUEST.md) for scope, status and the documentation requirements.
+> **No standalone Quest APK has been implemented or validated by this fork yet.**
+> The desktop instructions below are inherited from upstream.
+
 <div align="center">
 
 <img src="assets/branding/aurora-logo.svg" alt="Aurora Viewer" width="180">
